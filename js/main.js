@@ -258,6 +258,47 @@
     if (photo.complete && !photo.naturalWidth) fail();
   }
 
+  /* ---------- фоновая музыка ----------
+     Браузеры не дают звуку стартовать без действия человека,
+     поэтому музыка включается при первом касании/клике и плавно нарастает. */
+  (function music() {
+    const audio = document.getElementById('bgm'), btn = document.querySelector('.music');
+    if (!audio || !btn) return;
+    const KEY = 'padar-music';
+    let wanted = localStorage.getItem(KEY) !== 'off', fadeT = 0;
+    const fade = (to, done) => {
+      cancelAnimationFrame(fadeT);
+      const from = audio.volume, t0 = performance.now(), dur = to > from ? 2500 : 700;
+      const step = now => {
+        const k = Math.min(1, (now - t0) / dur);
+        audio.volume = from + (to - from) * k;
+        if (k < 1) fadeT = requestAnimationFrame(step); else if (done) done();
+      };
+      fadeT = requestAnimationFrame(step);
+    };
+    const setUi = on => { btn.classList.toggle('on', on); btn.setAttribute('aria-pressed', String(on)); };
+    const play = () => {
+      audio.volume = 0;
+      audio.play().then(() => { setUi(true); fade(.55); }).catch(() => setUi(false));
+    };
+    const stop = () => { setUi(false); fade(0, () => audio.pause()); };
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      if (audio.paused || !btn.classList.contains('on')) { wanted = true; localStorage.setItem(KEY, 'on'); play(); }
+      else { wanted = false; localStorage.setItem(KEY, 'off'); stop(); }
+    });
+    const first = () => {
+      removeEventListener('pointerdown', first); removeEventListener('keydown', first);
+      if (wanted && audio.paused) play();
+    };
+    addEventListener('pointerdown', first); addEventListener('keydown', first);
+    audio.addEventListener('error', () => { btn.hidden = true; }); // файла нет — кнопку прячем
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && !audio.paused) audio.pause();
+      else if (!document.hidden && btn.classList.contains('on')) audio.play().catch(() => {});
+    });
+  })();
+
   document.querySelector('.to-top')?.addEventListener('click', () => scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }));
   requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add('ready')));
 })();

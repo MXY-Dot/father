@@ -39,6 +39,11 @@
     </div>
   </div>
 
+  <audio id="bgm" src="assets/music.mp3" loop preload="none"></audio>
+  <button class="music" type="button" aria-pressed="false" aria-label="Мусиқӣ">
+    <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="music-label">Мусиқӣ</span>
+  </button>
+
   <div class="thread" aria-hidden="true"><span></span></div>
   <nav class="dots" aria-label="Манзараҳо"></nav>
 
@@ -191,7 +196,17 @@
         </figure>
         <p class="dedic">Ба ҳамаи падарон — ба онҳое, ки дар канори мо ҳастанд, ва ба онҳое, ки нур шуданд.</p>
         <p class="call">Агар падаратон дар паҳлӯятон бошад — имрӯз ӯро ба оғӯш гиред.<br>Агар ӯ дигар нест — дар бораи ӯ ба фарзандонатон нақл кунед.</p>
-        <div class="fonus" aria-hidden="true"><i></i></div>
+        <div class="hilal" aria-hidden="true">
+          <svg viewBox="0 0 120 120">
+            <defs>
+              <linearGradient id="hilalG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3d08a"/><stop offset=".5" stop-color="#c9963f"/><stop offset="1" stop-color="#8e5d28"/></linearGradient>
+              <radialGradient id="hilalGlow"><stop offset="0" stop-color="#ffe7b0" stop-opacity=".75"/><stop offset="1" stop-color="#ffe7b0" stop-opacity="0"/></radialGradient>
+            </defs>
+            <circle class="hilal-glow" cx="60" cy="60" r="58" fill="url(#hilalGlow)"/>
+            <path class="hilal-moon" d="M74 18A44 44 0 1 0 74 102A36 36 0 1 1 74 18Z" fill="url(#hilalG)" stroke="#b07f37" stroke-width="1.2"/>
+            <path class="hilal-star" d="M84 42L87.5 52.6L98.7 52.7L89.7 59.3L93.1 70L84 63.5L74.9 70L78.3 59.3L69.3 52.7L80.5 52.6Z" fill="url(#hilalG)" stroke="#b07f37" stroke-width="1"/>
+          </svg>
+        </div>
         <button class="to-top" type="button">Ба аввал</button>
       </article>
     </footer>

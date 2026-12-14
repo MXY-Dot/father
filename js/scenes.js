@@ -191,7 +191,7 @@
 
     return `<g transform="translate(${o.x},${o.y}) scale(${o.flip ? -1 : 1},1) rotate(${o.lean || 0}) scale(${o.h})">` +
       `<g class="body" style="--step:${o.walk || .62}s">` +
-      `<g${T}>${arm(-1)}${legs}${body}${neck}</g>${o.hold || ''}<g${T}>${arm(1)}${head}${o.after || ''}</g>` +
+      `<g${T}>${arm(-1)}${legs}${body}${neck}${arm(1)}</g>${o.hold || ''}<g${T}>${head}${o.after || ''}</g>` +
       `</g></g>`;
   }
 
