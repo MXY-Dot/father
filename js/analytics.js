@@ -38,7 +38,8 @@
     const body = JSON.stringify(Object.assign({}, base, { type }, extra));
     return fetch(endpoint, {
       method: 'POST', keepalive: !!keepalive,
-      headers: { apikey: C.anonKey, Authorization: 'Bearer ' + C.anonKey, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+      headers: Object.assign({ apikey: C.anonKey, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+        /^eyJ/.test(C.anonKey) ? { Authorization: 'Bearer ' + C.anonKey } : {}), // старый anon-ключ (JWT) или новый sb_publishable_
       body
     }).catch(() => {});
   };
