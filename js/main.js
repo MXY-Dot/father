@@ -33,6 +33,8 @@
   const mbarTitle = document.querySelector('.mbar-title');
   const mbarProg = document.querySelector('.mbar-progress b');
 
+  let lastAct = -1;
+
   /* ---------- оформление карточек: михраб, звезда, орнамент ---------- */
   const STAR = '<svg viewBox="-12 -12 24 24"><g fill="none" stroke="currentColor" stroke-width="1.1"><rect x="-7.5" y="-7.5" width="15" height="15"/><rect x="-7.5" y="-7.5" width="15" height="15" transform="rotate(45)"/></g><circle r="2.4" fill="currentColor"/></svg>';
   document.querySelectorAll('.card').forEach(card => {
@@ -52,7 +54,14 @@
         b.setAttribute('aria-expanded', String(open));
         b.textContent = open ? 'Камтар' : 'Бештар';
       });
-      card.appendChild(b);
+      const nx = document.createElement('button');
+      nx.type = 'button'; nx.className = 'more next-in';
+      nx.textContent = 'Баъдӣ';
+      nx.addEventListener('click', () => goNext());
+      const row = document.createElement('div');
+      row.className = 'card-actions';
+      row.append(b, nx);
+      card.appendChild(row);
     }
   });
 
@@ -78,6 +87,13 @@
     const y = i === 0 ? 0 : scrollY + r.top + r.height / 2 - innerHeight / 2;
     scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
   }
+  function goNext() {
+    const i = lastAct < 0 ? 0 : lastAct;
+    goTo(i >= sections.length - 1 ? 0 : i + 1);
+  }
+  const nextBtn = document.querySelector('.next');
+  nextBtn.addEventListener('click', goNext);
+  document.querySelector('.scroll-cue')?.addEventListener('click', () => goTo(1));
   const nav = document.querySelector('.dots');
   const dots = sections.map((s, i) => {
     const b = document.createElement('button');
@@ -164,7 +180,6 @@
   }
 
   /* ---------- главный цикл ---------- */
-  let lastAct = -1;
   function frame() {
     const vh = innerHeight, vc = vh / 2;
     mx = lerp(mx, tmx, .05); my = lerp(my, tmy, .05);
@@ -243,6 +258,10 @@
         }
       });
       mbarTitle.textContent = sections[act].dataset.title;
+      const last = act === sections.length - 1;
+      nextBtn.classList.toggle('up', last);
+      nextBtn.querySelector('.next-label').textContent = last ? 'Ба аввал' : 'Манзараи навбатӣ';
+      nextBtn.setAttribute('aria-label', last ? 'Ба аввал' : 'Манзараи навбатӣ');
     }
 
     drawParticles();
@@ -287,11 +306,21 @@
       if (audio.paused || !btn.classList.contains('on')) { wanted = true; localStorage.setItem(KEY, 'on'); play(); }
       else { wanted = false; localStorage.setItem(KEY, 'off'); stop(); }
     });
+    // автозапуск: пробуем сразу; если браузер запретил — подсказка и старт от первого действия
+    const hint = document.querySelector('.music-hint');
+    const auto = () => {
+      if (!wanted || !audio.paused) return;
+      audio.volume = 0;
+      audio.play().then(() => { setUi(true); fade(.55); hint?.classList.remove('show'); })
+        .catch(() => { setUi(false); setTimeout(() => { if (audio.paused) hint?.classList.add('show'); }, 1800); });
+    };
+    auto();
     const first = () => {
-      removeEventListener('pointerdown', first); removeEventListener('keydown', first);
+      ['pointerdown', 'keydown', 'touchend'].forEach(ev => removeEventListener(ev, first, true));
+      hint?.classList.remove('show');
       if (wanted && audio.paused) play();
     };
-    addEventListener('pointerdown', first); addEventListener('keydown', first);
+    ['pointerdown', 'keydown', 'touchend'].forEach(ev => addEventListener(ev, first, true));
     audio.addEventListener('error', () => { btn.hidden = true; }); // файла нет — кнопку прячем
     document.addEventListener('visibilitychange', () => {
       if (document.hidden && !audio.paused) audio.pause();

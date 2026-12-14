@@ -195,14 +195,34 @@
       `</g></g>`;
   }
 
-  /* младенец — тёплый светящийся свёрток (в единицах фигуры) */
-  const baby = (x, y, s, rot) =>
+  /* младенец — запелёнатый свёрток (в единицах фигуры): одеяльце с узором, лента-тасма,
+     капюшон закрывает голову, видно только личико с глазками */
+  defs.push(`<pattern id="swaddle" patternUnits="userSpaceOnUse" width=".14" height=".14">` +
+    `<rect width=".14" height=".14" fill="#f8e6e3"/>` +
+    `<circle cx=".035" cy=".035" r=".018" fill="#e9a3b2"/><circle cx=".035" cy=".035" r=".007" fill="#fff"/>` +
+    `<circle cx=".105" cy=".105" r=".012" fill="#9fc7bd"/><circle cx=".105" cy=".035" r=".005" fill="#d9b45a"/><circle cx=".035" cy=".105" r=".005" fill="#d9b45a"/></pattern>`);
+  rad('babyGlow', [[0, '#fff6e0', .7], [.6, '#ffe4b0', .25], [1, '#ffe4b0', 0]]);
+  const baby = (x = .12, y = -.585, s = .29, rot = -10) =>
     `<g transform="translate(${x},${y}) rotate(${rot}) scale(${s})">` +
-    `<circle class="pulse" r="1.15" fill="url(#gWarm)"/>` +
-    `<ellipse rx=".5" ry=".2" fill="#fff4e4"/><path d="M-.5,0 Q-.2,-.18 .25,-.17 L.3,.17 Q-.2,.2 -.5,0Z" fill="#f2c4c8" opacity=".7"/>` +
-    `<circle cx=".5" cy="-.09" r=".17" fill="#f1c3a0"/><circle cx=".6" cy="-.12" r=".025" fill="#3a2a2a"/>` +
-    `<path d="M-.35,-.12 Q0,-.26 .32,-.16" stroke="#e7b9a0" stroke-width=".04" fill="none"/></g>`;
-  const CRADLE = [[[-.16, -.6], [.0, -.53]], [[.17, -.63], [.07, -.66]]];
+    `<ellipse class="pulse" cx=".05" cy="0" rx=".95" ry=".7" fill="url(#babyGlow)"/>` +
+    // тело-свёрток
+    `<path d="M-.52,.02 C-.54,-.17 -.3,-.23 .05,-.21 C.32,-.2 .5,-.14 .55,-.02 C.58,.1 .45,.21 .1,.22 C-.25,.23 -.5,.2 -.52,.02Z" fill="url(#swaddle)" stroke="#e3b9b4" stroke-width=".02"/>` +
+    // складки одеяла
+    `<path d="M-.4,-.12 Q-.2,-.02 -.42,.12 M.0,-.19 Q.1,.0 .02,.2" fill="none" stroke="#dcaaa8" stroke-width=".018" stroke-linecap="round"/>` +
+    // лента-тасма с бантиком
+    `<path d="M-.16,-.22 Q-.1,0 -.17,.22" fill="none" stroke="#c8423b" stroke-width=".06"/>` +
+    `<path d="M-.15,-.02 l-.09,-.07 l.01,.12Z M-.13,-.02 l.09,-.07 l-.01,.12Z" fill="#d9574d"/><circle cx="-.14" cy="-.02" r=".025" fill="#b8362f"/>` +
+    // капюшон
+    `<path d="M.18,-.24 C.42,-.31 .66,-.18 .66,.0 C.66,.18 .44,.28 .2,.22 C.26,.1 .26,-.12 .18,-.24Z" fill="#f3d6d6" stroke="#e3b9b4" stroke-width=".02"/>` +
+    `<path d="M.27,-.2 C.48,-.24 .6,-.1 .59,.0 C.58,.11 .46,.2 .3,.18" fill="none" stroke="#fff" stroke-width=".035" stroke-linecap="round" opacity=".9"/>` +
+    // личико и глазки
+    `<ellipse cx=".43" cy="-.01" rx=".12" ry=".13" fill="#f1c3a0"/>` +
+    `<ellipse cx=".43" cy=".05" rx=".06" ry=".03" fill="#eaa08c" opacity=".5"/>` +
+    `<ellipse cx=".39" cy="-.03" rx=".02" ry=".026" fill="#3a2a2a"/><ellipse cx=".48" cy="-.03" rx=".02" ry=".026" fill="#3a2a2a"/>` +
+    `<circle cx=".395" cy="-.038" r=".007" fill="#fff"/><circle cx=".485" cy="-.038" r=".007" fill="#fff"/>` +
+    `</g>`;
+  /* руки отца: одна снизу под свёртком, вторая поддерживает голову */
+  const CRADLE = [[[-.06, -.55], [.12, -.515]], [[.2, -.6], [.27, -.565]]];
 
   /* ---------- природа и архитектура ---------- */
   function chinar(x, y, s, col, trunk, seed, n = 17) {
@@ -360,7 +380,7 @@
       chinar(1430, 808, 560, '#463b66', '#3c3258', 24) +
       house(1160, 806, 280, 160, '#4a3e68', '#ffd99a') +
       hills(820, 26, 25, 3, '#4d4170') +
-      person({ x: 930, y: 808, h: 335, pal: 'father', tone: 'Night', hat: 'kalpak', beard: true, tilt: 16, arms: CRADLE, hold: baby(.06, -.6, .25, -14) }), 'figs')
+      person({ x: 930, y: 808, h: 335, pal: 'father', tone: 'Night', hat: 'kalpak', beard: true, tilt: 16, arms: CRADLE, hold: baby() }), 'figs')
   ]);
 
   /* 2 — Қадамҳои аввал: весенний сад */
@@ -424,7 +444,7 @@
       house(1330, 812, 300, 170, '#a8735a', '#ffe1a8') +
       hills(826, 24, 64, 3, '#bf8a62') +
       meadow(65, 70, -100, 1700, 815, 900, ['#ffe9c2', '#fff', '#ffd1b5']) +
-      person({ x: 900, y: 812, h: 305, pal: 'fatherOld', tone: 'Gold', hat: 'kalpak', beard: 'white', lean: 4, tilt: 18, arms: CRADLE, hold: baby(.06, -.6, .26, -14) }) +
+      person({ x: 900, y: 812, h: 305, pal: 'fatherOld', tone: 'Gold', hat: 'kalpak', beard: 'white', lean: 4, tilt: 18, arms: CRADLE, hold: baby() }) +
       anim({ r: [.05, .42], f: [300, 0, 1, 1], t: [0, 0, 1, 1], w: 1 },
         person({ x: 1035, y: 812, h: 338, flip: true, pal: 'son', tone: 'Gold', hair: true, beard: true, tilt: 10, walk: .65 })), 'figs')
   ]);
@@ -481,7 +501,7 @@
       meadow(95, 140, -100, 1700, 812, 900, ['#fff', '#ffdfe7', '#fff2b0']) +
       tulips(96, 40, 100, 1500, 832, 900) +
       anim({ r: [.08, .5], f: [-190, 0, 1, 1], t: [0, 0, 1, 1], w: 1 },
-        person({ x: 735, y: 815, h: 338, pal: 'son', hat: 'kalpak', beard: true, tilt: 16, walk: .75, arms: CRADLE, hold: baby(.06, -.6, .25, -14) })), 'figs'),
+        person({ x: 735, y: 815, h: 338, pal: 'son', hat: 'kalpak', beard: true, tilt: 16, walk: .75, arms: CRADLE, hold: baby() })), 'figs'),
     L(1.7, branch(1640, -20, 700, true, 97), 'fore')
   ]);
 
