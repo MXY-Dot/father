@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f3d3c6">
+  <title>Падар</title>
+  <meta name="description" content="Достон дар ҳашт манзара дар бораи падар ва писар — бо абёти Фирдавсӣ, Рӯдакӣ, Саъдӣ, Хайём, Бедил, Мавлоно ва Ҳофиз.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
+
+  <div class="world" aria-hidden="true">
+    <div class="sky"></div>
+    <div class="stars"></div>
+    <div class="sun"><div class="rays"></div><div class="core"></div></div>
+    <div class="moon"></div>
+    <div class="clouds"><div class="cloud"></div><div class="cloud"></div><div class="cloud"></div><div class="cloud"></div><div class="cloud"></div></div>
+    <div id="stages"></div>
+    <canvas id="particles"></canvas>
+    <div class="vignette"></div>
+  </div>
+
+  <!-- панель для телефона -->
+  <header class="mbar">
+    <span class="mbar-star" aria-hidden="true">۞</span>
+    <span class="mbar-title">Падар</span>
+    <button class="mbar-btn" type="button" aria-expanded="false" aria-controls="toc">Мундариҷа</button>
+    <i class="mbar-progress"><b></b></i>
+  </header>
+  <div class="toc" id="toc" hidden>
+    <div class="toc-sheet">
+      <div class="toc-head">Мундариҷа <button type="button" class="toc-close" aria-label="Пӯшидан">✕</button></div>
+      <ol class="toc-list"></ol>
+    </div>
+  </div>
+
+  <div class="thread" aria-hidden="true"><span></span></div>
+  <nav class="dots" aria-label="Манзараҳо"></nav>
+
+  <main>
+    <!-- МУҚАДДИМА -->
+    <section class="hero" data-scene="0" data-title="Падар">
+      <svg class="hero-arch" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M4 100V52C4 28 26 14 50 2C74 14 96 28 96 52V100"/>
+        <path d="M7 100V53C7 31 28 17 50 6C72 17 93 31 93 53V100"/>
+      </svg>
+      <div class="hero-inner">
+        <p class="basmala" lang="ar" dir="rtl">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيمِ</p>
+        <p class="overline">Достон дар ҳашт манзара</p>
+        <h1 aria-label="Падар"><span>П</span><span>а</span><span>д</span><span>а</span><span>р</span></h1>
+        <p class="sub">Падар ва писар — аз нахустин нафас то нури ҷовидон</p>
+        <figure class="bayt">
+          <p class="fa" lang="fa" dir="rtl">به نام خداوند جان و خرد<br>کزین برتر اندیشه برنگذرد</p>
+          <p class="tj" data-words>Ба номи Худованди ҷону хирад,<br>К-аз ин бартар андеша барнагзарад.</p>
+          <figcaption>Абулқосим Фирдавсӣ <small>«Шоҳнома»</small></figcaption>
+        </figure>
+      </div>
+      <div class="scroll-cue">Ба поён<i></i></div>
+    </section>
+
+    <!-- I -->
+    <section class="chapter left" data-scene="1" data-title="I · Таваллуд">
+      <div class="card-wrap"><article class="card">
+        <div class="ch-num">Манзараи якум</div>
+        <h2>Таваллуд</h2>
+        <p class="prose">Пеш аз субҳ, вақте ки кӯҳҳо ҳанӯз дар хоб буданд, падар бори аввал писарашро ба оғӯш гирифт. Як бастаи гарм, нафаси ором — ва тамоми дунё якбора равшантар шуд.</p>
+        <figure class="bayt">
+          <p class="fa" lang="fa" dir="rtl">بنی‌آدم اعضای یکدیگرند<br>که در آفرینش ز یک گوهرند</p>
+          <p class="tj" data-words>Бани Одам аъзои якдигаранд,<br>Ки дар офариниш зи як гавҳаранд.</p>
+          <figcaption>Саъдии Шерозӣ <small>«Гулистон»</small></figcaption>
+        </figure>
+      </article></div>
+    </section>
+
+    <!-- II -->
+    <section class="chapter right" data-scene="2" data-title="II · Қадамҳои аввал">
+      <div class="card-wrap"><article class="card">
+        <div class="ch-num">Манзараи дуюм</div>
+        <h2>Қадамҳои аввал</h2>
+        <p class="prose">Баҳор. Зардолуҳо гул кардаанд. Дасти хурдакак дасти калонро сахт гирифтааст. Падар оҳиста-оҳиста қадам мезанад, то ҳар қадами писар барои ҳардуяшон ғалаба бошад.</p>
+        <figure class="bayt">
+          <p class="fa" lang="fa" dir="rtl">شاد زی با سیاه‌چشمان شاد<br>که جهان نیست جز فسانه و باد</p>
+          <p class="tj" data-words>Шод зӣ бо сиёҳчашмон, шод,<br>Ки ҷаҳон нест ҷуз фасонаву бод.</p>
+          <figcaption>Абӯабдуллоҳи Рӯдакӣ</figcaption>
+        </figure>
+      </article></div>
+    </section>
+
+    <!-- III -->
+    <section class="chapter left" data-scene="3" data-title="III · Дониш">
+      <div class="card-wrap"><article class="card">
+        <div class="ch-num">Манзараи сеюм</div>
+        <h2>Дониш</h2>
+        <p class="prose">Дар зери чинори кӯҳна падар китобро мекушояд. Ҳарфҳо калима мешаванд, калимаҳо — роҳ. «Бихон, писарам, — мегӯяд ӯ, — дониш ягона сарватест, ки онро касе аз ту гирифта наметавонад».</p>
+        <figure class="bayt">
+          <p class="fa" lang="fa" dir="rtl">توانا بود هر که دانا بود<br>ز دانش دل پیر برنا بود</p>
+          <p class="tj" data-words>Тавоно бувад ҳар ки доно бувад,<br>Зи дониш дили пир барно бувад.</p>
+          <figcaption>Абулқосим Фирдавсӣ <small>«Шоҳнома»</small></figcaption>
+        </figure>
+      </article></div>
+    </section>
+
+    <!-- IV -->
+    <section class="chapter right" data-scene="4" data-title="IV · Роҳ">
+      <div class="card-wrap"><article class="card">
+        <div class="ch-num">Манзараи чорум</div>
+        <h2>Роҳ</h2>
+        <p class="prose">Писар ба дунёи калон меравад. Падар назди дарвоза дертар аз лозима меистад ва даст меафшонад — то даме ки роҳ дар кӯҳҳо гум шавад. Ҳар шом барояш дуо мекунад, вале ҳеҷ гоҳ инро намегӯяд.</p>
+        <figure class="bayt">
+          <p class="fa" lang="fa" dir="rtl">این قافلهٔ عمر عجب می‌گذرد<br>دریاب دمی که با طرب می‌گذرد</p>
+          <p class="tj" data-words>Ин қофилаи умр аҷаб мегузарад,<br>Дарёб даме, ки бо тараб мегузарад.</p>
+          <figcaption>Умари Хайём <small>рубоӣ</small></figcaption>
+        </figure>
+      </article></div>
+    </section>
+
+    <!-- V -->
+    <section class="chapter left" data-scene="5" data-title="V · Бозгашт">
+      <div class="card-wrap"><article class="card">
+        <div class="ch-num">Манзараи панҷум</div>
+        <h2>Бозгашт</h2>
+        <p class="prose">Солҳо мисли корвон гузаштанд. Писар баргашт — ва на танҳо. Бобо набераашро бо ҳамон дастҳое ба оғӯш мегирад, ки замоне писарашро нигоҳ медоштанд. Ришаш сафед шуд, аммо дастонаш ҳамон гуна гарманд.</p>
+        <figure class="bayt">
+          <p class="fa" lang="fa" dir="rtl">بوی جوی مولیان آید همی<br>یاد یار مهربان آید همی</p>
+          <p class="tj" data-words>Бӯи Ҷӯи Мӯлиён ояд ҳаме,<br>Ёди ёри меҳрубон ояд ҳаме.</p>
+          <figcaption>Абӯабдуллоҳи Рӯдакӣ</figcaption>
+        </figure>
+      </article></div>
+    </section>
+
+    <!-- VI -->
+    <section class="chapter right" data-scene="6" data-title="VI · Шом">
+      <div class="card-wrap"><article class="card">
+        <div class="ch-num">Манзараи шашум</div>
+        <h2>Шом</h2>
+        <p class="prose">Акнун писар ба падар чой мерезад. Онҳо кам гап мезананд — кайҳост, ки ба онҳо суханони зиёд лозим нест. Офтоб оҳиста паси кӯҳҳо фурӯ меравад, ва дар ин хомӯшӣ ҳама чиз ҳаст: шукр, бахшиш, муҳаббат.</p>
+        <figure class="bayt">
+          <p class="fa" lang="fa" dir="rtl">زندگی در گردن افتاده‌ست بیدل چاره چیست<br>شاد باید زیستن ناشاد باید زیستن</p>
+          <p class="tj" data-words>Зиндагӣ дар гардан афтодаст, Бедил, чора чист?<br>Шод бояд зистан, ношод бояд зистан.</p>
+          <figcaption>Мирзо Абдулқодири Бедил</figcaption>
+        </figure>
+      </article></div>
+    </section>
+
+    <!-- VII -->
+    <section class="chapter left" data-scene="7" data-title="VII · Нур">
+      <div class="card-wrap"><article class="card">
+        <div class="ch-num">Манзараи ҳафтум</div>
+        <h2>Нур</h2>
+        <p class="ayah" lang="ar" dir="rtl">إِنَّا لِلّٰهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ</p>
+        <p class="prose">Рӯзе падар рафт — ором, мисли ғуруби офтоб. Сӯфаи холӣ дар зери чинор монд, садояш дар хотир ва гармии кафи дасташ, ки ҳеҷ гоҳ намегузарад. Ӯ нест нашуд. Ӯ нур шуд.</p>
+        <figure class="bayt">
+          <p class="fa" lang="fa" dir="rtl">بشنو از نی چون حکایت می‌کند<br>از جدایی‌ها شکایت می‌کند</p>
+          <p class="tj" data-words>Бишнав аз най чун ҳикоят мекунад,<br>Аз ҷудоиҳо шикоят мекунад.</p>
+          <figcaption>Мавлоно Ҷалолиддини Балхӣ <small>«Маснавии маънавӣ»</small></figcaption>
+        </figure>
+      </article></div>
+    </section>
+
+    <!-- VIII -->
+    <section class="chapter right" data-scene="8" data-title="VIII · Идома">
+      <div class="card-wrap"><article class="card">
+        <div class="ch-num">Манзараи ҳаштум</div>
+        <h2>Идома</h2>
+        <p class="prose">Писар фарзанди худро ба оғӯш мегирад — ва ногаҳон ҳар он чиро, ки намефаҳмид, мефаҳмад. Дар паҳлӯи чинори падар ниҳоли нав мешинонад. Муҳаббати падар намемирад: он аз даст ба даст мегузарад.</p>
+        <figure class="bayt">
+          <p class="fa" lang="fa" dir="rtl">هرگز نمیرد آن که دلش زنده شد به عشق<br>ثبت است بر جریدهٔ عالم دوام ما</p>
+          <p class="tj" data-words>Ҳаргиз намирад он ки дилаш зинда шуд ба ишқ,<br>Сабт аст бар ҷаридаи олам давоми мо.</p>
+          <figcaption>Хоҷа Ҳофизи Шерозӣ</figcaption>
+        </figure>
+      </article></div>
+    </section>
+
+    <!-- БАХШИДА -->
+    <footer class="finale" data-scene="8" data-title="Бахшида">
+      <article class="card">
+        <div class="ch-num">Бахшида ба падарон</div>
+        <h2>Падарам</h2>
+        <div class="photo"><img src="assets/family.jpg" alt="Бобо ва набера"></div>
+        <p class="ayah" lang="ar" dir="rtl">رَّبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا</p>
+        <p class="ayah-tj">Парвардигоро, ба онҳо раҳм кун, чунон ки маро дар хурдӣ парвариш карданд.<small>Сураи Исро, 24</small></p>
+        <figure class="bayt">
+          <p class="fa" lang="fa" dir="rtl">نمیرم از این پس که من زنده‌ام<br>که تخم سخن را پراکنده‌ام</p>
+          <p class="tj" data-words>Намирам аз ин пас, ки ман зиндаам,<br>Ки тухми суханро парокандаам.</p>
+          <figcaption>Абулқосим Фирдавсӣ <small>«Шоҳнома»</small></figcaption>
+        </figure>
+        <p class="dedic">Ба ҳамаи падарон — ба онҳое, ки дар канори мо ҳастанд, ва ба онҳое, ки нур шуданд.</p>
+        <p class="call">Агар падаратон дар паҳлӯятон бошад — имрӯз ӯро ба оғӯш гиред.<br>Агар ӯ дигар нест — дар бораи ӯ ба фарзандонатон нақл кунед.</p>
+        <div class="fonus" aria-hidden="true"><i></i></div>
+        <button class="to-top" type="button">Ба аввал</button>
+      </article>
+    </footer>
+  </main>
+
+  <script src="js/scenes.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
