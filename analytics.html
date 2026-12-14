@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Аналитика · Падар</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f8efe4; --surface: #fffaf3; --line: #eadccb; --grid: #efe4d6;
+    --ink: #33231f; --ink-2: #6d5a52; --ink-3: #9a877d;
+    --gold: #b48a52; --bar: #2f5d86; --bar-soft: #c9d8e6;
+    --r: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font: 14px/1.45 Inter, system-ui, sans-serif; color: var(--ink); background: var(--bg); min-height: 100vh; }
+  button, input, select { font: inherit; color: inherit; }
+  h1 { font: 600 28px/1.1 'Cormorant Garamond', serif; letter-spacing: .01em; }
+  h2 { font-size: 13px; font-weight: 600; color: var(--ink-2); margin-bottom: 14px; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 20px 60px; }
+  header { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
+  header .sub { color: var(--ink-3); font-size: 13px; }
+  header .sp { flex: 1; }
+  .seg { display: inline-flex; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 3px; }
+  .seg button { border: 0; background: none; padding: 6px 12px; border-radius: 7px; cursor: pointer; color: var(--ink-2); }
+  .seg button.on { background: var(--ink); color: #fff; }
+  .btn { border: 1px solid var(--line); background: var(--surface); padding: 7px 14px; border-radius: 10px; cursor: pointer; }
+  .btn:hover { border-color: var(--gold); }
+  .btn.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 18px 20px; }
+  .grid { display: grid; gap: 14px; }
+  .kpis { grid-template-columns: repeat(5, 1fr); margin-bottom: 14px; }
+  .kpi .v { font-size: 30px; font-weight: 600; letter-spacing: -.02em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .kpi .l { color: var(--ink-2); font-size: 13px; margin-top: 4px; }
+  .kpi .h { color: var(--ink-3); font-size: 12px; margin-top: 2px; }
+  .two { grid-template-columns: 1.6fr 1fr; margin-bottom: 14px; }
+  .three { grid-template-columns: repeat(3, 1fr); margin-bottom: 14px; }
+  svg text { font: 11px Inter, system-ui, sans-serif; fill: var(--ink-3); }
+  .hbar { display: grid; grid-template-columns: minmax(80px, 38%) 1fr auto; align-items: center; gap: 10px; padding: 5px 0; }
+  .hbar .lab { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--ink); }
+  .hbar .track { height: 10px; position: relative; }
+  .hbar .fill { position: absolute; inset: 0 auto 0 0; background: var(--bar); border-radius: 0 4px 4px 0; min-width: 2px; }
+  .hbar .num { font-variant-numeric: tabular-nums; color: var(--ink-2); min-width: 64px; text-align: right; }
+  .hbar:hover .fill { background: #1f4467; }
+  .empty-note { color: var(--ink-3); padding: 8px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { text-align: left; font-weight: 500; color: var(--ink-3); padding: 8px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  td { padding: 9px 10px; border-bottom: 1px solid var(--grid); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  tr:hover td { background: #fbf3e8; }
+  .tbl { overflow-x: auto; }
+  .pill { display: inline-block; padding: 1px 8px; border-radius: 99px; background: #f1e6d8; color: var(--ink-2); font-size: 12px; }
+  .pill.new { background: #e2ecf4; color: #2f5d86; }
+  .depth { display: inline-flex; gap: 2px; vertical-align: middle; margin-right: 6px; }
+  .depth i { width: 6px; height: 10px; border-radius: 2px; background: var(--grid); }
+  .depth i.on { background: var(--bar); }
+  #tip { position: fixed; pointer-events: none; background: var(--ink); color: #fff; padding: 7px 10px; border-radius: 8px; font-size: 12px; line-height: 1.4; opacity: 0; transition: opacity .12s; z-index: 9; white-space: nowrap; }
+  #tip.show { opacity: 1; }
+  #tip b { font-weight: 600; }
+  .banner { background: #fff3d6; border: 1px solid #ecd49a; color: #6a5016; padding: 10px 14px; border-radius: 10px; margin-bottom: 14px; }
+  .center { max-width: 460px; margin: 10vh auto; }
+  .center h1 { margin-bottom: 6px; }
+  .center p { color: var(--ink-2); margin-bottom: 18px; }
+  .field { display: block; margin-bottom: 12px; }
+  .field span { display: block; font-size: 12px; color: var(--ink-2); margin-bottom: 4px; }
+  .field input { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+  .field input:focus { outline: 2px solid var(--gold); outline-offset: -1px; }
+  .err { color: #a3342b; min-height: 20px; margin-top: 8px; }
+  ol.steps { padding-left: 20px; color: var(--ink-2); }
+  ol.steps li { margin-bottom: 8px; }
+  code { background: #f1e6d8; padding: 1px 5px; border-radius: 5px; font-size: 12.5px; }
+  .loading { color: var(--ink-3); text-align: center; padding: 60px 0; }
+  [hidden] { display: none !important; }
+  @media (max-width: 960px) {
+    .kpis { grid-template-columns: repeat(2, 1fr); }
+    .kpis .kpi:first-child { grid-column: span 2; }
+    .two, .three { grid-template-columns: 1fr !important; }
+  }
+  @media (max-width: 560px) {
+    .wrap { padding: 20px 12px 40px; }
+    .seg { width: 100%; }
+    .seg button { flex: 1; padding: 6px 4px; white-space: nowrap; font-size: 13px; }
+    .kpi .v { font-size: 24px; }
+    .card { padding: 14px; }
+  }
+</style>
+</head>
+<body>
+<div id="tip" role="tooltip"></div>
+
+<!-- не настроено -->
+<div class="wrap" id="setup" hidden>
+  <div class="center card">
+    <h1>Аналитика не подключена</h1>
+    <p>Статистика хранится в бесплатной базе Supabase. Настройка один раз, минут 5:</p>
+    <ol class="steps">
+      <li>Зарегистрируйтесь на <b>supabase.com</b> и создайте проект.</li>
+      <li><b>Authentication → Users → Add user</b>: ваш email и пароль (галочка «Auto confirm»).</li>
+      <li>Откройте файл <code>supabase.sql</code>, впишите этот email вместо <code>ВАШ_EMAIL@example.com</code>, затем выполните весь файл в <b>SQL Editor</b>.</li>
+      <li><b>Authentication → Sign In / Providers</b>: выключите «Allow new users to sign up».</li>
+      <li><b>Project Settings → API</b>: скопируйте <i>Project URL</i> и ключ <i>anon public</i> в <code>js/config.js</code>, затем запушьте.</li>
+    </ol>
+    <p style="margin:16px 0 0"><a href="?demo" class="btn">Посмотреть на примере</a></p>
+  </div>
+</div>
+
+<!-- вход -->
+<div class="wrap" id="login" hidden>
+  <form class="center card" id="loginForm">
+    <h1>Аналитика · Падар</h1>
+    <p>Войдите, чтобы увидеть посещения.</p>
+    <label class="field"><span>Email</span><input type="email" id="email" autocomplete="username" required></label>
+    <label class="field"><span>Пароль</span><input type="password" id="pass" autocomplete="current-password" required></label>
+    <button class="btn primary" type="submit">Войти</button>
+    <div class="err" id="loginErr"></div>
+  </form>
+</div>
+
+<!-- панель -->
+<div class="wrap" id="dash" hidden>
+  <header>
+    <div>
+      <h1>Аналитика · Падар</h1>
+      <div class="sub" id="sub"></div>
+    </div>
+    <div class="sp"></div>
+    <div class="seg" id="range">
+      <button data-d="1">Сегодня</button><button data-d="7">7 дней</button><button data-d="30" class="on">30 дней</button><button data-d="90">90 дней</button><button data-d="0">Всё</button>
+    </div>
+    <button class="btn" id="reload" title="Обновить">↻</button>
+    <button class="btn" id="logout">Выйти</button>
+  </header>
+  <div class="banner" id="demoBanner" hidden>Демо-режим: все цифры ниже <b>вымышленные</b>, это пример того, как будет выглядеть страница.</div>
+  <div class="loading" id="loading">Загрузка…</div>
+  <div id="content" hidden>
+    <div class="grid kpis" id="kpis"></div>
+    <div class="grid two">
+      <div class="card"><h2 id="dayTitle">Визиты по дням</h2><div id="daily"></div></div>
+      <div class="card"><h2>Как далеко досмотрели <span style="font-weight:400;color:var(--ink-3)">· доля визитов</span></h2><div id="funnel"></div></div>
+    </div>
+    <div class="grid three">
+      <div class="card"><h2>Откуда пришли</h2><div id="refs"></div></div>
+      <div class="card"><h2>Устройства</h2><div id="devices"></div><h2 style="margin-top:18px">Системы</h2><div id="oses"></div></div>
+      <div class="card"><h2>Браузеры</h2><div id="browsers"></div></div>
+    </div>
+    <div class="grid two" style="grid-template-columns:1fr 1fr">
+      <div class="card"><h2>Часовой пояс <span style="font-weight:400;color:var(--ink-3)">· примерно где находятся</span></h2><div id="tzs"></div></div>
+      <div class="card"><h2>Язык браузера</h2><div id="langs"></div></div>
+    </div>
+    <div class="card">
+      <h2>Последние визиты</h2>
+      <div class="tbl"><table>
+        <thead><tr><th>Когда</th><th>Посетитель</th><th>Устройство</th><th>Откуда</th><th>Часовой пояс</th><th>Досмотрел до</th><th>Время</th><th>Музыка</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table></div>
+    </div>
+  </div>
+</div>
+
+<script src="js/config.js"></script>
+<script>
+(function () {
+  const SCENES = ['Начало', 'I · Таваллуд', 'II · Қадамҳои аввал', 'III · Дониш', 'IV · Роҳ', 'V · Бозгашт', 'VI · Шом', 'VII · Нур', 'VIII · Идома', 'Бахшида'];
+  const LAST = SCENES.length - 1;
+  const C = window.PADAR_ANALYTICS || {};
+  const DEMO = new URLSearchParams(location.search).has('demo');
+  const $ = id => document.getElementById(id);
+  const show = id => ['setup', 'login', 'dash'].forEach(x => $(x).hidden = x !== id);
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const nf = new Intl.NumberFormat('ru-RU');
+  const pct = (a, b) => b ? Math.round(a / b * 100) + '%' : '—';
+  const fmtDur = s => { s = Math.round(s || 0); if (s < 60) return s + ' с'; const m = Math.floor(s / 60); return m < 60 ? `${m} мин ${s % 60 ? (s % 60) + ' с' : ''}`.trim() : `${Math.floor(m / 60)} ч ${m % 60} мин`; };
+  const dayKey = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const API = (C.url || '').replace(/\/$/, '');
+  let days = 30, token = null, all = [];
+
+  /* ---------- подсказка при наведении ---------- */
+  const tip = $('tip');
+  document.addEventListener('mousemove', e => {
+    const t = e.target.closest('[data-tip]');
+    if (!t) { tip.classList.remove('show'); return; }
+    tip.innerHTML = t.dataset.tip; tip.classList.add('show');
+    const w = tip.offsetWidth, h = tip.offsetHeight;
+    let x = e.clientX + 14, y = e.clientY - h - 10;
+    if (x + w > innerWidth - 8) x = e.clientX - w - 14;
+    if (y < 8) y = e.clientY + 16;
+    tip.style.left = x + 'px'; tip.style.top = y + 'px';
+  });
+
+  /* ---------- вход (Supabase Auth, без библиотек) ---------- */
+  const saved = () => { try { const s = JSON.parse(sessionStorage.getItem('padar-auth')); return s && s.exp > Date.now() ? s.token : null; } catch (e) { return null; } };
+  $('loginForm').addEventListener('submit', async e => {
+    e.preventDefault(); $('loginErr').textContent = '';
+    try {
+      const r = await fetch(API + '/auth/v1/token?grant_type=password', {
+        method: 'POST', headers: { apikey: C.anonKey, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: $('email').value.trim(), password: $('pass').value })
+      });
+      const j = await r.json();
+      if (!r.ok) throw new Error(j.error_description || j.msg || 'Не удалось войти');
+      token = j.access_token;
+      sessionStorage.setItem('padar-auth', JSON.stringify({ token, exp: Date.now() + (j.expires_in - 60) * 1000 }));
+      start();
+    } catch (err) { $('loginErr').textContent = /Invalid login/i.test(err.message) ? 'Неверный email или пароль' : err.message; }
+  });
+  $('logout').addEventListener('click', () => { sessionStorage.removeItem('padar-auth'); if (DEMO) location.search = ''; else { token = null; show('login'); } });
+
+  /* ---------- загрузка ---------- */
+  async function fetchEvents(sinceIso) {
+    const out = [], page = 1000;
+    for (let from = 0; ; from += page) {
+      let q = `${API}/rest/v1/events?select=*&order=created_at.desc`;
+      if (sinceIso) q += `&created_at=gte.${encodeURIComponent(sinceIso)}`;
+      const r = await fetch(q, { headers: { apikey: C.anonKey, Authorization: 'Bearer ' + token, Range: `${from}-${from + page - 1}` } });
+      if (r.status === 401) { sessionStorage.removeItem('padar-auth'); throw new Error('auth'); }
+      if (!r.ok) throw new Error('Ошибка загрузки: ' + r.status);
+      const rows = await r.json(); out.push(...rows);
+      if (rows.length < page) break;
+    }
+    return out;
+  }
+
+  function demoEvents() {
+    // вымышленные данные для предпросмотра
+    let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const pick = a => { let x = rnd() * a.reduce((s, v) => s + v[1], 0); for (const [v, w] of a) { if ((x -= w) <= 0) return v; } return a[0][0]; };
+    const ev = [], now = Date.now(), visitors = [];
+    for (let i = 0; i < 420; i++) {
+      const ago = Math.pow(rnd(), 1.4) * 90 * 864e5, t = new Date(now - ago);
+      const ret = visitors.length > 10 && rnd() < .22;
+      const vid = ret ? visitors[Math.floor(rnd() * visitors.length)] : 'v' + i;
+      if (!ret) visitors.push(vid);
+      const mob = rnd() < .68;
+      const b = { session_id: 's' + i, visitor_id: vid, returning: ret,
+        device: mob ? pick([['Телефон', 9], ['Планшет', 1]]) : 'Компьютер',
+        os: mob ? pick([['Android', 6], ['iOS', 4]]) : pick([['Windows', 7], ['macOS', 2], ['Linux', .4]]),
+        browser: pick([['Chrome', 6], ['Safari', 2.5], ['Яндекс', 1.2], ['Edge', .6], ['Firefox', .4], ['Samsung', .5]]),
+        referrer: pick([['', 5], ['t.me', 4], ['instagram.com', 2.2], ['facebook.com', 1], ['google.com', .8], ['ok.ru', .5]]),
+        tz: pick([['Asia/Dushanbe', 8], ['Europe/Moscow', 3], ['Asia/Tashkent', 1], ['Europe/Berlin', .5], ['America/New_York', .3]]),
+        lang: pick([['ru-RU', 6], ['tg', 2], ['en-US', 1.2], ['uz', .4]]), screen: mob ? '390x844' : '1920x1080' };
+      let depth = 0; while (depth < LAST && rnd() < .8) depth++;
+      const dur = Math.round(20 + depth * (25 + rnd() * 40));
+      const music = rnd() < .55;
+      ev.push({ ...b, type: 'visit', scene: 0, duration: 0, created_at: t.toISOString() });
+      ev.push({ ...b, type: 'leave', scene: depth, duration: dur, music, created_at: new Date(+t + dur * 1000).toISOString() });
+    }
+    return ev;
+  }
+
+  /* сессии из событий */
+  function sessions(ev) {
+    const m = new Map();
+    for (const e of ev) {
+      let s = m.get(e.session_id);
+      const t = new Date(e.created_at);
+      if (!s) { s = { ...e, start: t, scene: 0, duration: 0, music: null }; m.set(e.session_id, s); }
+      if (t < s.start) s.start = t;
+      if ((e.scene || 0) > s.scene) s.scene = e.scene;
+      if ((e.duration || 0) > s.duration) s.duration = e.duration;
+      if (e.music != null) s.music = s.music || e.music;
+      for (const k of ['referrer', 'device', 'os', 'browser', 'tz', 'lang', 'visitor_id']) if (!s[k] && e[k]) s[k] = e[k];
+      if (e.type === 'visit') s.returning = e.returning;
+    }
+    return [...m.values()].sort((a, b) => b.start - a.start);
+  }
+
+  /* ---------- отрисовка ---------- */
+  const count = (list, key, fallback) => {
+    const m = new Map();
+    list.forEach(s => { const k = s[key] || fallback; m.set(k, (m.get(k) || 0) + 1); });
+    return [...m.entries()].sort((a, b) => b[1] - a[1]);
+  };
+  function hbars(el, entries, total, limit = 7) {
+    if (!entries.length) { el.innerHTML = '<div class="empty-note">Пока нет данных</div>'; return; }
+    let rows = entries;
+    if (entries.length > limit) { const rest = entries.slice(limit - 1).reduce((s, e) => s + e[1], 0); rows = entries.slice(0, limit - 1).concat([['Другие', rest]]); }
+    const max = Math.max(...rows.map(r => r[1]));
+    el.innerHTML = rows.map(([k, v]) => `<div class="hbar" data-tip="<b>${esc(k)}</b><br>${nf.format(v)} визитов · ${pct(v, total)}">
+      <div class="lab">${esc(k)}</div><div class="track"><div class="fill" style="width:${(v / max * 100).toFixed(1)}%"></div></div>
+      <div class="num">${nf.format(v)} <span style="color:var(--ink-3)">· ${pct(v, total)}</span></div></div>`).join('');
+  }
+
+  function dailyChart(el, list) {
+    const now = new Date(); now.setHours(0, 0, 0, 0);
+    let n = days || Math.max(1, Math.ceil((now - Math.min(...list.map(s => s.start), +now)) / 864e5) + 1);
+    if (days === 1) n = 1;
+    const hourly = days === 1;
+    const buckets = [];
+    if (hourly) for (let h = 0; h < 24; h++) buckets.push({ key: h, label: `${String(h).padStart(2, '0')}:00`, v: 0, u: new Set() });
+    else for (let i = n - 1; i >= 0; i--) { const d = new Date(now); d.setDate(d.getDate() - i); buckets.push({ key: dayKey(d), d, v: 0, u: new Set() }); }
+    const idx = new Map(buckets.map((b, i) => [b.key, i]));
+    list.forEach(s => { const i = idx.get(hourly ? s.start.getHours() : dayKey(s.start)); if (i != null) { buckets[i].v++; buckets[i].u.add(s.visitor_id); } });
+    $('dayTitle').textContent = hourly ? 'Визиты по часам (сегодня)' : 'Визиты по дням';
+    const W = el.clientWidth || 640, H = 230, pl = 34, pr = 8, pt = 10, pb = 26;
+    const max = Math.max(1, ...buckets.map(b => b.v));
+    const stepY = max <= 4 ? 1 : Math.ceil(max / 4 / Math.pow(10, Math.floor(Math.log10(max / 4)))) * Math.pow(10, Math.floor(Math.log10(max / 4)));
+    const top = Math.ceil(max / stepY) * stepY;
+    const iw = W - pl - pr, ih = H - pt - pb, cw = iw / buckets.length, gap = Math.min(2, cw * .3), bw = Math.max(1, cw - gap);
+    const y = v => pt + ih - v / top * ih;
+    let g = '';
+    for (let v = 0; v <= top; v += stepY) g += `<line x1="${pl}" x2="${W - pr}" y1="${y(v)}" y2="${y(v)}" stroke="${v ? 'var(--grid)' : 'var(--line)'}"/><text x="${pl - 6}" y="${y(v) + 4}" text-anchor="end">${v}</text>`;
+    const fmtD = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'short' });
+    const every = Math.ceil(buckets.length / Math.max(2, Math.floor(iw / 70)));
+    buckets.forEach((b, i) => {
+      const x = pl + i * cw + gap / 2, h = y(0) - y(b.v), r = Math.min(4, bw / 2, h);
+      const lab = hourly ? b.label : fmtD.format(b.d);
+      if (b.v) g += `<path d="M${x},${y(0)}V${y(b.v) + r}q0,-${r} ${r},-${r}h${bw - 2 * r}q${r},0 ${r},${r}V${y(0)}z" fill="var(--bar)"/>`;
+      g += `<rect x="${pl + i * cw}" y="${pt}" width="${cw}" height="${ih}" fill="transparent" class="hit" data-tip="<b>${lab}</b><br>${b.v} визитов · ${b.u.size} посетителей"/>`;
+      if (i % every === (buckets.length - 1) % every) g += `<text x="${x + bw / 2}" y="${H - 8}" text-anchor="middle">${lab}</text>`;
+    });
+    el.innerHTML = `<svg width="100%" viewBox="0 0 ${W} ${H}" role="img" aria-label="Визиты по ${hourly ? 'часам' : 'дням'}">${g}</svg>`;
+    el.querySelectorAll('.hit').forEach(r => { r.addEventListener('mouseenter', () => r.setAttribute('fill', 'rgba(47,93,134,.07)')); r.addEventListener('mouseleave', () => r.setAttribute('fill', 'transparent')); });
+  }
+
+  function funnel(el, list) {
+    const total = list.length;
+    el.innerHTML = SCENES.map((name, i) => {
+      const v = list.filter(s => s.scene >= i).length;
+      return `<div class="hbar" style="grid-template-columns:minmax(90px,42%) 1fr auto" data-tip="<b>${esc(name)}</b><br>дошли ${nf.format(v)} из ${nf.format(total)} · ${pct(v, total)}">
+        <div class="lab">${esc(name)}</div><div class="track"><div class="fill" style="width:${total ? (v / total * 100).toFixed(1) : 0}%"></div></div>
+        <div class="num">${pct(v, total)}</div></div>`;
+    }).join('');
+  }
+
+  function render() {
+    const since = days ? (() => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - (days - 1)); return d; })() : null;
+    const list = since ? all.filter(s => s.start >= since) : all;
+    const total = list.length, uniq = new Set(list.map(s => s.visitor_id)).size;
+    const durs = list.map(s => s.duration).filter(Boolean).sort((a, b) => a - b);
+    const med = durs.length ? durs[Math.floor(durs.length / 2)] : 0;
+    const finished = list.filter(s => s.scene >= LAST).length;
+    const ret = list.filter(s => s.returning).length;
+    const kpi = (v, l, h) => `<div class="card kpi"><div class="v">${v}</div><div class="l">${l}</div>${h ? `<div class="h">${h}</div>` : ''}</div>`;
+    $('kpis').innerHTML =
+      kpi(nf.format(uniq), 'Посетителей', 'уникальных устройств') +
+      kpi(nf.format(total), 'Визитов', ret ? `${pct(ret, total)} — повторные` : '') +
+      kpi(fmtDur(med), 'Время на сайте', 'медиана') +
+      kpi(pct(finished, total), 'Досмотрели до конца', `${nf.format(finished)} визитов`) +
+      kpi(pct(list.filter(s => s.music).length, total), 'С музыкой', 'музыка была включена');
+    dailyChart($('daily'), list);
+    funnel($('funnel'), list);
+    hbars($('refs'), count(list, 'referrer', 'Напрямую'), total);
+    hbars($('devices'), count(list, 'device', '—'), total, 4);
+    hbars($('oses'), count(list, 'os', '—'), total, 5);
+    hbars($('browsers'), count(list, 'browser', '—'), total);
+    hbars($('tzs'), count(list, 'tz', '—'), total);
+    hbars($('langs'), count(list, 'lang', '—'), total);
+    const fmtT = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+    const depth = n => `<span class="depth">${SCENES.map((_, i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</span>`;
+    $('rows').innerHTML = list.slice(0, 100).map(s => `<tr>
+      <td>${fmtT.format(s.start)}</td>
+      <td><span class="pill ${s.returning ? '' : 'new'}">${s.returning ? 'вернулся' : 'новый'}</span> <span style="color:var(--ink-3)">#${esc((s.visitor_id || '').slice(0, 6))}</span></td>
+      <td>${esc(s.device || '—')} · ${esc(s.os || '')} · ${esc(s.browser || '')}</td>
+      <td>${esc(s.referrer || 'Напрямую')}</td>
+      <td>${esc(s.tz || '—')}</td>
+      <td>${depth(s.scene)}${esc(SCENES[s.scene] || s.scene)}</td>
+      <td>${fmtDur(s.duration)}</td>
+      <td>${s.music ? 'вкл' : '—'}</td></tr>`).join('') || '<tr><td colspan="8" class="empty-note">Пока никто не заходил за этот период</td></tr>';
+    $('sub').textContent = `Обновлено ${new Intl.DateTimeFormat('ru-RU', { hour: '2-digit', minute: '2-digit' }).format(new Date())}`;
+  }
+
+  async function load() {
+    $('loading').hidden = false; $('content').hidden = true;
+    try {
+      const ev = DEMO ? demoEvents() : await fetchEvents(null);
+      all = sessions(ev);
+      $('loading').hidden = true; $('content').hidden = false;
+      render();
+    } catch (err) {
+      if (err.message === 'auth') { show('login'); return; }
+      $('loading').textContent = err.message;
+    }
+  }
+  function start() { show('dash'); $('demoBanner').hidden = !DEMO; load(); }
+
+  $('range').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    $('range').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    days = +b.dataset.d; if (all.length || DEMO) render();
+  });
+  $('reload').addEventListener('click', load);
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => all.length && render(), 150); });
+
+  if (DEMO) start();
+  else if (!API || !C.anonKey) show('setup');
+  else if ((token = saved())) start();
+  else show('login');
+})();
+</script>
+</body>
+</html>

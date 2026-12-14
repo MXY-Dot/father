@@ -258,6 +258,7 @@
         }
       });
       mbarTitle.textContent = sections[act].dataset.title;
+      dispatchEvent(new CustomEvent('padar:scene', { detail: act }));
       const last = act === sections.length - 1;
       nextBtn.classList.toggle('up', last);
       nextBtn.querySelector('.next-label').textContent = last ? 'Ба аввал' : 'Манзараи навбатӣ';
