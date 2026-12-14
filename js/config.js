@@ -3,6 +3,6 @@
    anon-ключ публичный, его можно держать в открытом репозитории:
    права ограничены политиками из supabase.sql (только запись событий). */
 window.PADAR_ANALYTICS = {
-  url: '',      // например 'https://abcdefgh.supabase.co'
-  anonKey: ''   // длинный ключ «anon public»
+  url: 'https://kbgqegstcewsifordicx.supabase.co',
+  anonKey: 'sb_publishable_1X4EhbiTwzqKJamVDvXegQ_iDuyUMuF'   // длинный ключ «anon public»
 };
