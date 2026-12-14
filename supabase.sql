@@ -7,7 +7,7 @@ create table if not exists public.events (
   type        text not null check (type in ('visit', 'scene', 'leave')),
   session_id  text not null check (char_length(session_id) <= 64),
   visitor_id  text check (char_length(visitor_id) <= 64),
-  returning   boolean,
+  is_returning boolean,
   scene       smallint check (scene between 0 and 20),
   duration    integer check (duration between 0 and 86400),
   music       boolean,

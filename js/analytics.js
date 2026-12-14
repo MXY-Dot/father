@@ -28,7 +28,7 @@
   if (qs.get('utm_source')) ref = qs.get('utm_source');
 
   const base = {
-    session_id: session, visitor_id: visitor, returning,
+    session_id: session, visitor_id: visitor, is_returning: returning,
     referrer: ref.slice(0, 120), lang: (navigator.language || '').slice(0, 16),
     tz: (Intl.DateTimeFormat().resolvedOptions().timeZone || '').slice(0, 48),
     screen: `${screen.width}x${screen.height}`, device, browser, os

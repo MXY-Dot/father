@@ -261,7 +261,7 @@
       if ((e.duration || 0) > s.duration) s.duration = e.duration;
       if (e.music != null) s.music = s.music || e.music;
       for (const k of ['referrer', 'device', 'os', 'browser', 'tz', 'lang', 'visitor_id']) if (!s[k] && e[k]) s[k] = e[k];
-      if (e.type === 'visit') s.returning = e.returning;
+      if (e.type === 'visit') s.returning = e.is_returning ?? e.returning;
     }
     return [...m.values()].sort((a, b) => b.start - a.start);
   }
