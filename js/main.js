@@ -258,6 +258,7 @@
         }
       });
       mbarTitle.textContent = sections[act].dataset.title;
+      window.PadarMusic?.setMood(act);
       const last = act === sections.length - 1;
       nextBtn.classList.toggle('up', last);
       nextBtn.querySelector('.next-label').textContent = last ? 'Ба аввал' : 'Манзараи навбатӣ';
@@ -277,54 +278,33 @@
     if (photo.complete && !photo.naturalWidth) fail();
   }
 
-  /* ---------- фоновая музыка ----------
-     Браузеры не дают звуку стартовать без действия человека,
-     поэтому музыка включается при первом касании/клике и плавно нарастает. */
+  /* ---------- фоновая музыка (генерируется в браузере, см. js/music.js) ----------
+     Пробуем включить сразу. Если браузер запрещает звук до первого действия —
+     показываем подсказку и включаем от первого касания/клика/клавиши. */
   (function music() {
-    const audio = document.getElementById('bgm'), btn = document.querySelector('.music');
-    if (!audio || !btn) return;
+    const M = window.PadarMusic, btn = document.querySelector('.music'), hint = document.querySelector('.music-hint');
+    if (!M || !btn) { if (btn) btn.hidden = true; return; }
     const KEY = 'padar-music';
-    let wanted = localStorage.getItem(KEY) !== 'off', fadeT = 0;
-    const fade = (to, done) => {
-      cancelAnimationFrame(fadeT);
-      const from = audio.volume, t0 = performance.now(), dur = to > from ? 2500 : 700;
-      const step = now => {
-        const k = Math.min(1, (now - t0) / dur);
-        audio.volume = from + (to - from) * k;
-        if (k < 1) fadeT = requestAnimationFrame(step); else if (done) done();
-      };
-      fadeT = requestAnimationFrame(step);
-    };
+    let wanted = localStorage.getItem(KEY) !== 'off';
     const setUi = on => { btn.classList.toggle('on', on); btn.setAttribute('aria-pressed', String(on)); };
-    const play = () => {
-      audio.volume = 0;
-      audio.play().then(() => { setUi(true); fade(.55); }).catch(() => setUi(false));
-    };
-    const stop = () => { setUi(false); fade(0, () => audio.pause()); };
+    const play = () => M.start().then(ok => { setUi(ok); if (ok) hint?.classList.remove('show'); return ok; });
     btn.addEventListener('click', e => {
       e.stopPropagation();
-      if (audio.paused || !btn.classList.contains('on')) { wanted = true; localStorage.setItem(KEY, 'on'); play(); }
-      else { wanted = false; localStorage.setItem(KEY, 'off'); stop(); }
+      if (!M.on) { wanted = true; localStorage.setItem(KEY, 'on'); play(); }
+      else { wanted = false; localStorage.setItem(KEY, 'off'); M.stop(); setUi(false); }
     });
-    // автозапуск: пробуем сразу; если браузер запретил — подсказка и старт от первого действия
-    const hint = document.querySelector('.music-hint');
-    const auto = () => {
-      if (!wanted || !audio.paused) return;
-      audio.volume = 0;
-      audio.play().then(() => { setUi(true); fade(.55); hint?.classList.remove('show'); })
-        .catch(() => { setUi(false); setTimeout(() => { if (audio.paused) hint?.classList.add('show'); }, 1800); });
-    };
-    auto();
+    if (wanted) play().then(ok => { if (!ok) setTimeout(() => { if (!M.on) hint?.classList.add('show'); }, 1500); });
+    const EV = ['pointerdown', 'keydown', 'touchend'];
     const first = () => {
-      ['pointerdown', 'keydown', 'touchend'].forEach(ev => removeEventListener(ev, first, true));
+      EV.forEach(ev => removeEventListener(ev, first, true));
       hint?.classList.remove('show');
-      if (wanted && audio.paused) play();
+      if (wanted && !M.on) play();
     };
-    ['pointerdown', 'keydown', 'touchend'].forEach(ev => addEventListener(ev, first, true));
-    audio.addEventListener('error', () => { btn.hidden = true; }); // файла нет — кнопку прячем
+    EV.forEach(ev => addEventListener(ev, first, true));
     document.addEventListener('visibilitychange', () => {
-      if (document.hidden && !audio.paused) audio.pause();
-      else if (!document.hidden && btn.classList.contains('on')) audio.play().catch(() => {});
+      if (!M.ctx) return;
+      if (document.hidden) M.ctx.suspend();
+      else if (M.on) M.ctx.resume();
     });
   })();
 
