@@ -215,11 +215,13 @@
     // капюшон
     `<path d="M.18,-.24 C.42,-.31 .66,-.18 .66,.0 C.66,.18 .44,.28 .2,.22 C.26,.1 .26,-.12 .18,-.24Z" fill="#f3d6d6" stroke="#e3b9b4" stroke-width=".02"/>` +
     `<path d="M.27,-.2 C.48,-.24 .6,-.1 .59,.0 C.58,.11 .46,.2 .3,.18" fill="none" stroke="#fff" stroke-width=".035" stroke-linecap="round" opacity=".9"/>` +
-    // личико и глазки
-    `<ellipse cx=".43" cy="-.01" rx=".12" ry=".13" fill="#f1c3a0"/>` +
-    `<ellipse cx=".43" cy=".05" rx=".06" ry=".03" fill="#eaa08c" opacity=".5"/>` +
-    `<ellipse cx=".39" cy="-.03" rx=".02" ry=".026" fill="#3a2a2a"/><ellipse cx=".48" cy="-.03" rx=".02" ry=".026" fill="#3a2a2a"/>` +
-    `<circle cx=".395" cy="-.038" r=".007" fill="#fff"/><circle cx=".485" cy="-.038" r=".007" fill="#fff"/>` +
+    // личико повёрнуто вверх-назад — к лицу отца; глазки смотрят на него
+    `<ellipse cx=".41" cy="-.05" rx=".11" ry=".125" transform="rotate(-38 .41 -.05)" fill="#f1c3a0"/>` +
+    `<ellipse cx=".47" cy=".02" rx=".05" ry=".028" transform="rotate(-38 .47 .02)" fill="#eaa08c" opacity=".45"/>` +
+    `<path d="M.44,.02 Q.47,.035 .49,.015" fill="none" stroke="#b5655a" stroke-width=".012" stroke-linecap="round"/>` +
+    `<ellipse cx=".35" cy="-.07" rx=".019" ry=".025" transform="rotate(-38 .35 -.07)" fill="#3a2a2a"/>` +
+    `<ellipse cx=".42" cy="-.12" rx=".019" ry=".025" transform="rotate(-38 .42 -.12)" fill="#3a2a2a"/>` +
+    `<circle cx=".343" cy="-.08" r=".007" fill="#fff"/><circle cx=".413" cy="-.13" r=".007" fill="#fff"/>` +
     `</g>`;
   /* руки отца: одна снизу под свёртком, вторая поддерживает голову */
   const CRADLE = [[[-.06, -.55], [.12, -.515]], [[.2, -.6], [.27, -.565]]];
